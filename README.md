@@ -1,4 +1,4 @@
-# Anti-phage defense and virus–host linking in metagenomes
+# Anti-phage defense and virus-host linking in metagenomes
 
 ## Objective
 
@@ -119,7 +119,7 @@ Reported metrics:
 - Correlation between raw system counts and MAG completeness.
 - Systems identified on unbinned contigs.
 
-### 05 Prophage–host linking
+### 05 Prophage-host linking
 
 - Extract host flanking sequences from prophage-containing contigs.
 - Align flanking sequences to the host assembly using BLAST+.
@@ -128,7 +128,7 @@ Reported metrics:
 
 Ambiguous matches are not assigned a host. Flank-based assignments are restricted to integrated prophages.
 
-### 06 CRISPR spacer–virus linking
+### 06 CRISPR spacer-virus linking
 
 - Filter spacer-to-virus alignments.
 - Assign spacer matches to source MAGs and viral genomes.
