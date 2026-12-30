@@ -188,8 +188,8 @@ Steps 04, 05c, 06, and 07 also generate `results.txt` files containing summary s
 | Tool | Application | Reference |
 |---|---|---|
 | CRISPRCasTyper | CRISPR-Cas identification | Russel et al. 2020, *CRISPR J* |
-| DefenseFinder | Defense and anti-defense identification | Tesson et al. 2022, *Nat Commun* |
+| DefenseFinder | Defense and anti-defense identification | Tesson et al. 2024, *Peer J* |
 | BLAST+ | Sequence alignment | Camacho et al. 2009, *BMC Bioinformatics* |
-| Snakemake | Workflow management | Mölder et al. 2021, *F1000Research* |
+| Snakemake | Workflow management | Köster et al. 12, *Bioinformatics* | 
 
 Report the DefenseFinder model version used.
