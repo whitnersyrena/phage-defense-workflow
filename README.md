@@ -6,8 +6,8 @@ Snakemake workflow for identifying defense and anti-defense systems in assembled
 
 - Identify and quantify defense systems per MAG.
 - Assign prophages to host MAGs using flanking sequences.
-- Identify virus–host associations using CRISPR spacer matches.
-- Identify candidate defense–anti-defense interactions.
+- Identify virus-host associations using CRISPR spacer matches.
+- Identify candidate defense-anti-defense interactions.
 
 ## Dependencies
 
@@ -41,7 +41,7 @@ SampleA_k141_820_SampleA                # Whole-contig virus
 SampleB_k141_2144_SampleB_7217_40527    # Prophage
 ```
 
-Steps 05–07 require source contig IDs. Steps 01–04 do not.
+Steps 05-07 require source contig IDs. Steps 01-04 do not.
 
 ## Usage
 
@@ -75,7 +75,7 @@ For SLURM execution, specify the partition and account in `workflow/profiles/slu
 
 | Step | Description |
 |---|---|
-| 01a–b | Reformat contig and bin metadata |
+| 01a-b | Reformat contig and bin metadata |
 | 02 | Identify CRISPR-Cas systems, arrays, and spacers using CRISPRCasTyper |
 | 03 | Identify defense and anti-defense systems using DefenseFinder |
 | 04 | Summarize defense systems per MAG and genus |
@@ -97,7 +97,7 @@ Bin quality tiers:
 | Medium | >=50% | <=10% |
 | Low | All remaining bins | |
 
-All bins are retained.
+All bins are retained, regardless of above classification.
 
 ### 02 CRISPR-Cas identification
 
@@ -133,7 +133,7 @@ Ambiguous matches are not assigned a host. Flank-based assignments are restricte
 - Filter spacer-to-virus alignments.
 - Assign spacer matches to source MAGs and viral genomes.
 - Compare spacer-based and flank-based host assignments.
-- Identify candidate defense–anti-defense interactions.
+- Identify candidate defense-anti-defense interactions.
 
 Spacer-based host assignments include free viruses. Retain host confidence tiers and `subtype_provenance` (confident operon, putative operon, or repeat-based classification) when reporting results.
 
@@ -166,8 +166,8 @@ results/
 | `04_perbin/bin_summary.tsv` | Per-MAG defense system summary |
 | `05_bridge/votu_host_map.tsv` | Flank-based host assignments |
 | `05_bridge/votu_host_support.tsv` | Flank alignment support |
-| `06_spacers/spacer_links.tsv` | CRISPR spacer–virus matches |
-| `06_spacers/armsrace_candidates.tsv` | Candidate defense–anti-defense interactions |
+| `06_spacers/spacer_links.tsv` | CRISPR spacer-virus matches |
+| `06_spacers/armsrace_candidates.tsv` | Candidate defense-anti-defense interactions |
 | `06_spacers/votu_spacer_hosts.tsv` | Spacer-based host assignments |
 | `07_merged_check/comparison.tsv` | Direct versus flank-based mapping comparison |
 
@@ -179,7 +179,7 @@ Steps 04, 05c, 06, and 07 also generate `results.txt` files containing summary s
 - Completeness-adjusted counts assume uniform distribution of defense systems across the genome.
 - Unbinned systems cannot be assigned to MAGs.
 - Flank-based host assignments require host and viral sequences on the same contig.
-- Spacer-based host assignments require detectable spacer–virus matches and do not establish current infection.
+- Spacer-based host assignments require detectable spacer-virus matches and do not establish current infection.
 - Direct viral mapping to binned contigs does not independently establish host identity.
 - Between-group comparisons may have limited statistical power when MAG counts are low.
 
