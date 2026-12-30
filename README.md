@@ -85,7 +85,7 @@ For SLURM execution, specify the partition and account in `workflow/profiles/slu
 | 06 | Filter spacer matches and infer virus–host associations |
 | 07 | Compare flank-based and direct viral sequence mapping (optional) |
 
-### 01 — Input processing
+### 01 Input processing
 
 Generate contig abundance, taxonomy, contig-to-bin, and bin metadata tables. No input records are filtered.
 
@@ -99,15 +99,15 @@ Bin quality tiers:
 
 All bins are retained.
 
-### 02 — CRISPR-Cas identification
+### 02 CRISPR-Cas identification
 
 Run CRISPRCasTyper using existing gene predictions. Retain CRISPR arrays, Cas operons, subtypes, and spacer sequences.
 
-### 03 — Defense and anti-defense identification
+### 03 Defense and anti-defense identification
 
 Run DefenseFinder in defense and anti-defense (`-A`) modes. Rename proteins to `<contig>_<number>` and use `--db-type gembase` to restrict system identification to individual contigs.
 
-### 04 — Per-MAG defense profiles
+### 04 Per-MAG defense profiles
 
 Assign systems to MAGs using contig-to-bin mappings. Summarize system counts per MAG and genus. Count CRISPR-Cas systems from CRISPRCasTyper only.
 
@@ -119,7 +119,7 @@ Reported metrics:
 - Correlation between raw system counts and MAG completeness.
 - Systems identified on unbinned contigs.
 
-### 05 — Prophage–host linking
+### 05 Prophage–host linking
 
 - Extract host flanking sequences from prophage-containing contigs.
 - Align flanking sequences to the host assembly using BLAST+.
@@ -128,7 +128,7 @@ Reported metrics:
 
 Ambiguous matches are not assigned a host. Flank-based assignments are restricted to integrated prophages.
 
-### 06 — CRISPR spacer–virus linking
+### 06 CRISPR spacer–virus linking
 
 - Filter spacer-to-virus alignments.
 - Assign spacer matches to source MAGs and viral genomes.
@@ -137,7 +137,7 @@ Ambiguous matches are not assigned a host. Flank-based assignments are restricte
 
 Spacer-based host assignments include free viruses. Retain host confidence tiers and `subtype_provenance` (confident operon, putative operon, or repeat-based classification) when reporting results.
 
-### 07 — Direct mapping comparison (optional)
+### 07 Direct mapping comparison (optional)
 
 ```bash
 snakemake compare_direct_mapping
