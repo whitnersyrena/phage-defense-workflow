@@ -1,0 +1,177 @@
+# =============================================================================
+#  config.yaml - every path and every number the workflow uses.
+#
+#  This is the ONLY file you should need to edit. Nothing is hard-coded in the
+#  Snakefile or the scripts.
+#
+#  Replace every /path/to/... below with a real path, then check your edits
+#  with a dry run:   snakemake -n
+# =============================================================================
+
+# Where results are written. A relative path is fine; it is created for you.
+results: results
+
+# A short name for your assembly, used to name output folders. Any name you
+# like, but keep it consistent: changing it later makes the workflow re-run the
+# CRISPR step.
+assembly_name: my_assembly
+
+# Optional sample sheet (see config/samples.tsv for the format). Delete this
+# line, or leave it pointing at nothing, if you do not want the optional
+# host-call check in step 05c.
+samples: config/samples.tsv
+
+
+# -----------------------------------------------------------------------------
+#  THE HOST SIDE: your assembled, annotated and binned metagenome.
+#
+#  These paths are written for SqueezeMeta's results folder, where files are
+#  named <number>.<project>.<extension>. If you used a different pipeline, point
+#  each entry at the equivalent file; the required content of each is described
+#  below.
+# -----------------------------------------------------------------------------
+host:
+  # The folder holding the files below. Two steps search it by filename
+  # pattern, so this is needed as well as the individual paths.
+  results_dir: /path/to/squeezemeta/project/results
+
+  # Nucleotide FASTA of the assembled contigs.
+  assembly: /path/to/squeezemeta/project/results/01.my_assembly.fasta
+
+  # Amino acid FASTA of the predicted proteins.
+  proteins: /path/to/squeezemeta/project/results/03.my_assembly.faa
+
+  # GFF for those same proteins. The ID= attribute of each CDS must match the
+  # protein FASTA header exactly, or the workflow stops with an error rather
+  # than producing quietly wrong results.
+  gff: /path/to/squeezemeta/project/results/03.my_assembly.gff
+
+  # Per-contig table: contig ID, taxonomy, length, bin ID, and per-sample
+  # abundance columns named "TPM <sample>" and "Raw read count <sample>".
+  contigtable: /path/to/squeezemeta/project/results/19.my_assembly.contigtable
+
+  # Per-bin table: bin ID, taxonomy, length, completeness, contamination.
+  # Completeness is essential - the per-genome rates are normalised by it.
+  bintable: /path/to/squeezemeta/project/results/18.my_assembly.bintable
+
+  # Per-sample library sizes. Used only for the per-million-reads unit; if it
+  # is missing the workflow falls back to column sums and says so.
+  mappingstat: /path/to/squeezemeta/project/results/10.my_assembly.mappingstat
+
+
+# -----------------------------------------------------------------------------
+#  THE VIRAL SIDE: viral genomes identified in the same data.
+#
+#  These paths are written for an MVP output folder. The important thing is not
+#  which tool produced them but the naming rule described under
+#  `assemblies_dir` below - the whole virus-to-host link depends on it.
+# -----------------------------------------------------------------------------
+virus:
+  # FASTA of the representative viral genomes, one record per virus.
+  genomes: /path/to/mvp/03_CLUSTERING/representative_virus_sequences.fna
+
+  # The assemblies those viral genomes were found on, one FASTA per sample.
+  #
+  # READ THIS BEFORE YOU RUN ANYTHING. The workflow links a virus to its source
+  # contig by NAME, not by alignment, so each viral genome name must contain
+  # the name of the contig it came from. That is how virus identification tools
+  # normally name things:
+  #
+  #    SampleA_k141_820_SampleA                 whole contig, free virus
+  #    SampleB_k141_2144_SampleB_7217_40527     prophage, bases 7217-40527
+  #
+  # If your viral genomes were renamed at some point and no longer carry their
+  # source contig name, step 05a will not resolve them and the host-linking
+  # half of this workflow cannot run. The defense half (steps 01-04) is
+  # unaffected and still works.
+  assemblies_dir: /path/to/mvp/00_MODIFIED_ASSEMBLY_FILES
+
+  # Optional. Anti-defense HMM search results for the viral proteins, used to
+  # call anti-CRISPR proteins in step 06. Leave blank to skip: the anti-CRISPR
+  # columns are then empty and nothing else changes.
+  anti_defense_hmm: /path/to/mvp/06_FUNCTIONAL_ANNOTATION/hmmscan_ADS_parsed.tsv
+
+
+# -----------------------------------------------------------------------------
+#  DATABASES
+# -----------------------------------------------------------------------------
+databases:
+  # DefenseFinder's models. Download them once, before the first run:
+  #
+  #     conda activate defensefinder
+  #     defense-finder update --models-dir /path/to/defensefinder_models
+  #
+  # Record the model version in your methods, and do not update them part-way
+  # through an analysis: different versions call different systems.
+  defensefinder_models: /path/to/defensefinder_models
+
+
+# -----------------------------------------------------------------------------
+#  PARAMETERS
+#
+#  The defaults are reasonable. Each one says what it does and what happens if
+#  you change it, so you can justify any value you pick.
+# -----------------------------------------------------------------------------
+params:
+
+  # How much host DNA to take from each side of an integrated prophage, and the
+  # shortest piece still worth using.
+  flank:
+    max: 20000   # more flank is stronger evidence; the contig usually ends first
+    min: 500     # shorter flanks match too many genomes to identify one
+
+  # Which bins are good enough to compare. Bins outside this still appear in
+  # every table, but are left out of comparisons - and never use a low-quality
+  # bin to claim a system is ABSENT, because you simply did not see that part
+  # of the genome.
+  bin_quality:
+    min_completeness: 50
+    max_contamination: 10
+    min_bins_per_taxon: 3   # below this a between-group test has no power, so
+                            # report the group descriptively instead
+
+  # Turning flank alignments into a host call.
+  host_call:
+    min_alignment: 300   # ignore shorter alignments; they are mostly repeats
+    min_bases: 1000      # aligned bases needed on the winning bin for "high"
+
+  # The protospacer filter: how close a spacer must match a virus to count.
+  # These are strict on purpose. A real match is near-exact across nearly the
+  # whole spacer, and loosening them mostly adds noise.
+  spacer:
+    min_identity: 95     # percent
+    min_coverage: 0.95   # fraction of the spacer that must align
+    max_mismatch: 1
+    acr_max_evalue: 0.001   # threshold for calling an anti-CRISPR protein
+
+  # The optional step 07 check.
+  direct_check:
+    min_qcov: 0.9   # fraction of a viral genome one contig must cover before
+                    # the direct route counts as having found it
+
+
+# -----------------------------------------------------------------------------
+#  RESOURCES per rule. Used when running on a cluster; ignored otherwise.
+#  runtime is in minutes.
+# -----------------------------------------------------------------------------
+resources:
+  crispr_caller:
+    threads: 24
+    mem_mb: 64000
+    runtime: 480
+  defensefinder:
+    threads: 16
+    mem_mb: 32000
+    runtime: 480
+  align_flanks:
+    threads: 16
+    mem_mb: 32000
+    runtime: 240
+  align_spacers:
+    threads: 16
+    mem_mb: 32000
+    runtime: 240
+  align_virus_to_assembly:
+    threads: 8
+    mem_mb: 16000
+    runtime: 120

@@ -1,0 +1,28 @@
+# Results and logs: outputs, never committed.
+results/
+logs/
+.snakemake/
+
+# Conda environments built by --use-conda
+.conda/
+
+# Python
+__pycache__/
+*.pyc
+
+# Editor and OS noise
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# Data files: this repository holds code, not sequence.
+*.fasta
+*.fna
+*.faa
+*.gff
+*.bam
+*.sam
+*.fastq
+*.fastq.gz
+*.fq.gz

@@ -1,0 +1,35 @@
+# =============================================================================
+#  The main environment: the CRISPR caller, BLAST, and the Python stack the
+#  analysis scripts use.
+#
+#  Snakemake builds this for you when you pass --use-conda. To build it by hand:
+#      mamba env create -f workflow/envs/main.yaml
+#
+#  Channel order matters. conda-forge must come before bioconda, and the
+#  defaults channel is deliberately absent: mixing it in makes the solve either
+#  crawl or fail.
+# =============================================================================
+name: phage-defense
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python >=3.10
+  - snakemake-minimal >=8
+  - snakemake-executor-plugin-slurm   # only needed for the cluster profile
+
+  # CRISPR detection. cctyper pulls in prodigal, hmmer and minced itself, but
+  # they are listed so a stale build cannot leave them out.
+  - cctyper
+  - hmmer
+  - prodigal
+  - minced
+
+  # Alignment and sequence handling.
+  - blast
+  - seqkit
+
+  # The analysis scripts.
+  - pandas
+  - numpy
+  - scipy

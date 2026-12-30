@@ -1,0 +1,16 @@
+# Optional sample sheet.
+#
+# `sample` must match the sample names used in your assembly's abundance
+# columns. `expected_genus` is optional and is used for one thing only: an
+# independent check in step 05c. If you know which organism should dominate a
+# given sample, put its genus here, and the workflow will report how often the
+# host it inferred for a prophage matches. The alignment never sees which
+# sample a contig came from, so agreement is real evidence the linking works.
+#
+# Leave expected_genus as "-" where you have no expectation. Delete the
+# `samples:` line in config.yaml to skip this check entirely.
+sample	group	expected_genus
+SampleA	groupone	Lactobacillus
+SampleB	groupone	Lactobacillus
+SampleC	grouptwo	Gardnerella
+SampleD	groupthree	-

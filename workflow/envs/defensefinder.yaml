@@ -1,0 +1,24 @@
+# =============================================================================
+#  DefenseFinder, kept in its own environment.
+#
+#  WHY SEPARATE: DefenseFinder pins particular versions of MacSyFinder and
+#  HMMER. Installing it alongside the CRISPR caller lets those pins disturb
+#  the caller's own dependencies.
+#
+#  AFTER INSTALLING, download the models once:
+#      conda activate defensefinder
+#      defense-finder update --models-dir /path/to/defensefinder_models
+#  then point `databases.defensefinder_models` in config.yaml at that folder.
+#  Record the model version in your methods and do not update part-way through
+#  an analysis.
+# =============================================================================
+name: defensefinder
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python =3.12
+  # Pinned on purpose: left unpinned, the solver picks a much older build.
+  - defense-finder =3.0.0
+  - hmmer
+  - pandas
